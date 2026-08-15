@@ -1,0 +1,32 @@
+[package]
+name = "angkor-ubuntu-admin-center"
+version = "0.1.0"
+description = "Angkor Ubuntu Admin Center — a modern desktop administration center for Ubuntu Linux"
+authors = ["Angkor Project"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "angkor_ubuntu_admin_center_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# enabled when building for production via `tauri build`; embeds the frontend
+# from `build.frontendDist` into the binary instead of using a dev server
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+panic = "abort"
